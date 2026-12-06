@@ -223,6 +223,10 @@ html[data-brand="jornal"] [data-slot="checkbox"]::after {
   inset: calc((16px - 44px) / 2);
 }
 
+html[data-brand="jornal"] :has(> [data-slot="checkbox"]) {
+  min-height: 44px;
+}
+
 html[data-brand="jornal"] [data-slot="tabs-list"] {
   height: auto;
 }

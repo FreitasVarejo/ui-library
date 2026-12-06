@@ -223,6 +223,10 @@ html[data-brand="editorial"] [data-slot="checkbox"]::after {
   inset: revert-layer;
 }
 
+html[data-brand="editorial"] :has(> [data-slot="checkbox"]) {
+  min-height: revert-layer;
+}
+
 html[data-brand="editorial"] [data-slot="tabs-list"] {
   height: revert-layer;
 }

@@ -222,6 +222,10 @@ html[data-brand="parque"] [data-slot="checkbox"]::after {
   inset: calc((16px - 56px) / 2);
 }
 
+html[data-brand="parque"] :has(> [data-slot="checkbox"]) {
+  min-height: 56px;
+}
+
 html[data-brand="parque"] [data-slot="tabs-list"] {
   height: auto;
 }

@@ -200,6 +200,9 @@
         "[data-slot=\"checkbox\"]::after": {
           "inset": "calc((16px - 56px) / 2)"
         },
+        ":has(> [data-slot=\"checkbox\"])": {
+          "min-height": "56px"
+        },
         "[data-slot=\"tabs-list\"]": {
           "height": "auto"
         }

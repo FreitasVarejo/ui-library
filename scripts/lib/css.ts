@@ -300,6 +300,13 @@ function targetRules(target: Target): CssRule[] {
       selectors: [`${slot("checkbox")}::after`],
       declarations: { inset: reach },
     },
+    // A área de toque do checkbox cresce pelo `::after`, que não ocupa espaço.
+    // Sem a linha crescer junto, o `::after` do checkbox seguinte (pintado
+    // depois) cobre o do anterior e o toque marca o vizinho.
+    {
+      selectors: [`:has(> ${slot("checkbox")})`],
+      declarations: { "min-height": size },
+    },
     // A lista de abas tem altura fixa (`h-8`) e a aba, `100% - 1px` dela: com
     // alvo maior a lista cresce com a aba.
     {

@@ -222,6 +222,10 @@ html[data-brand="aurora"] [data-slot="checkbox"]::after {
   inset: revert-layer;
 }
 
+html[data-brand="aurora"] :has(> [data-slot="checkbox"]) {
+  min-height: revert-layer;
+}
+
 html[data-brand="aurora"] [data-slot="tabs-list"] {
   height: revert-layer;
 }

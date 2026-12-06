@@ -224,6 +224,10 @@ html[data-brand="jiujitsu"] [data-slot="checkbox"]::after {
   inset: calc((16px - 44px) / 2);
 }
 
+html[data-brand="jiujitsu"] :has(> [data-slot="checkbox"]) {
+  min-height: 44px;
+}
+
 html[data-brand="jiujitsu"] [data-slot="tabs-list"] {
   height: auto;
 }

@@ -740,6 +740,23 @@ describe("alvo de toque da marca", () => {
       expect(vitrine).toContain(`min-height: ${size};`)
     })
   }
+
+  // A área de toque do checkbox cresce pelo ::after; a linha tem de crescer
+  // junto, senão o ::after do vizinho cobre o dele.
+  it("a linha do checkbox reserva a altura do alvo; compact reverte", () => {
+    const parent = ':has(> [data-slot="checkbox"])'
+    for (const [target, size] of [
+      ["comfortable", "44px"],
+      ["touch", "56px"],
+      ["compact", "revert-layer"],
+    ] as const) {
+      const { css, vitrine } = themeCss("default", target)
+      expect(css[parent], target).toEqual({ "min-height": size })
+      expect(vitrine, target).toContain(
+        `html[data-brand="default"] ${parent} {\n  min-height: ${size};\n}`
+      )
+    }
+  })
 })
 
 describe("CSS do tema sobre os componentes do shadcn", () => {

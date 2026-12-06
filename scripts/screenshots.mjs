@@ -71,6 +71,33 @@ async function noOverflow(page, label) {
   check(overflow <= 0, `${label}: rolagem horizontal de ${overflow}px`)
 }
 
+// O ponto central de cada checkbox visível do contêiner tem de cair nele: a
+// área de toque do checkbox vizinho não pode cobri-lo.
+async function checkboxesHit(page, scope, label) {
+  const { total, covered } = await page.evaluate((selector) => {
+    const root = document.querySelector(selector)
+    const boxes = [...root.querySelectorAll('[data-slot="checkbox"]')].filter(
+      (box) => box.getClientRects().length > 0
+    )
+    const covered = boxes
+      .filter((box) => {
+        const rect = box.getBoundingClientRect()
+        const hit = document.elementFromPoint(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2
+        )
+        return !hit || !box.contains(hit)
+      })
+      .map((box) => box.getAttribute("aria-labelledby") ?? "?")
+    return { total: boxes.length, covered }
+  }, scope)
+  check(total > 0, `${label}: nenhum checkbox visível no filtro`)
+  check(
+    covered.length === 0,
+    `${label}: checkbox coberto por outro no centro: ${covered.join(", ")}`
+  )
+}
+
 for (const brand of brands) {
   for (const mode of modes) {
     for (const viewport of viewports) {
@@ -358,6 +385,11 @@ for (const brand of brands) {
         await page.getByRole("dialog").waitFor()
         await page.waitForTimeout(350)
         await shot(page, `${tag}--search-results-filters-sheet`)
+        await checkboxesHit(
+          page,
+          '[role="dialog"]',
+          `${tag} search-results filtros`
+        )
         await page.getByRole("checkbox", { name: /DOCX/ }).click()
         await page.keyboard.press("Escape")
         await page.getByRole("dialog").waitFor({ state: "detached" })
@@ -366,6 +398,11 @@ for (const brand of brands) {
         check(
           await sideFilters.isVisible(),
           `${tag}: filtros laterais ausentes no desktop`
+        )
+        await checkboxesHit(
+          page,
+          '[aria-label="Filtros"]',
+          `${tag} search-results filtros`
         )
         check(
           (await liveSearch

@@ -222,6 +222,10 @@ html[data-brand="default"] [data-slot="checkbox"]::after {
   inset: revert-layer;
 }
 
+html[data-brand="default"] :has(> [data-slot="checkbox"]) {
+  min-height: revert-layer;
+}
+
 html[data-brand="default"] [data-slot="tabs-list"] {
   height: revert-layer;
 }
